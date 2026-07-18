@@ -14,4 +14,6 @@ export const env = {
   databaseUrl: required("DATABASE_URL"),
   githubClientId: required("GITHUB_CLIENT_ID"),
   githubClientSecret: required("GITHUB_CLIENT_SECRET"),
+  port: parseInt(process.env.PORT || "53000", 10),
+  host: process.env.HOST || "localhost",
 };

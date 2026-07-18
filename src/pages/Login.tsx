@@ -18,34 +18,34 @@ function getGitHubOAuthUrl() {
 
 export default function Login() {
   return (
-    <div className="min-h-[80vh] flex items-center justify-center">
-      <Card className="w-full max-w-sm border border-[#1A1A1A]/10 bg-white">
-        <CardHeader className="text-center space-y-3">
-          <div className="flex justify-center">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#059669]/10">
-              <Radar className="h-5 w-5 text-[#059669]" />
+    <div className="min-h-[80vh] flex items-center justify-center relative">
+      <div className="absolute inset-0 bg-primary/5 blur-[120px] rounded-full -z-10 w-[300px] h-[300px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+      <Card className="w-full max-w-sm border border-border/40 bg-background/40 backdrop-blur-xl shadow-2xl">
+        <CardHeader className="text-center space-y-3 pb-8 pt-8">
+          <div className="flex justify-center mb-2">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/30 shadow-[0_0_40px_-10px_rgba(99,102,241,0.5)]">
+              <Radar className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <CardTitle className="text-base font-semibold text-[#0F172A]">
-            Skill Arbitrage Radar
+          <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
+            Sign In to Radar
           </CardTitle>
-          <p className="text-xs text-[#1A1A1A]/50">
-            Sign in to get personalized arbitrage recommendations
+          <p className="text-sm font-medium text-muted-foreground px-4">
+            Connect your GitHub account to access live market intelligence.
           </p>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-5 pb-8">
           <Button
-            className="w-full bg-[#0F172A] hover:bg-[#0F172A]/90"
-            size="lg"
+            className="w-full h-12 text-base font-bold bg-foreground text-background hover:bg-foreground/90 shadow-lg hover:-translate-y-0.5 transition-all rounded-xl"
             onClick={() => {
               window.location.href = getGitHubOAuthUrl();
             }}
           >
-            <Github className="h-4 w-4 mr-2" />
-            Sign in with GitHub
+            <Github className="h-5 w-5 mr-3" />
+            Continue with GitHub
           </Button>
-          <p className="text-[10px] text-[#1A1A1A]/40 text-center mt-3">
-            We only access your public profile and email. No repository access.
+          <p className="text-xs font-medium text-muted-foreground text-center">
+            We only request public profile and email.<br/> No repository access.
           </p>
         </CardContent>
       </Card>

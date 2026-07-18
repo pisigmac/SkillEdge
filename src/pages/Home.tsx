@@ -1,76 +1,120 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/useAuth";
 import { trpc } from "@/providers/trpc";
-import { Radar, TrendingUp, Target, Mail, Kanban, DollarSign, ArrowRight, Shield, Zap, BarChart3 } from "lucide-react";
+import { Radar, TrendingUp, Target, Mail, Kanban, DollarSign, ArrowRight, Shield, Zap, BarChart3, Globe } from "lucide-react";
 
 export default function Home() {
   const { isAuthenticated } = useAuth();
   const { data: opportunities, isLoading } = trpc.arbitrage.list.useQuery({ limit: 6, minArbitrageScore: 50 });
 
   return (
-    <div className="space-y-10">
-      <section className="text-center space-y-4 py-8">
-        <div className="flex justify-center mb-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#059669]/10">
-            <Radar className="h-6 w-6 text-[#059669]" />
+    <div className="flex flex-col gap-24 pb-8">
+      {/* Hero Section */}
+      <section className="relative text-center space-y-8 pt-16 md:pt-24 max-w-4xl mx-auto flex flex-col items-center">
+        <div className="flex justify-center mb-2">
+          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/30 shadow-[0_0_40px_-10px_rgba(99,102,241,0.5)]">
+            <Radar className="h-10 w-10 text-primary" />
           </div>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#0F172A] tracking-tight">Turn Skills Into Income</h1>
-        <p className="text-sm text-[#1A1A1A]/60 max-w-lg mx-auto leading-relaxed">
-          Skill Arbitrage Radar identifies high-demand, low-supply skill combinations across freelance marketplaces. Stop guessing. Start earning.
+        
+        <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1]">
+          Decode the Market.<br/>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Dominate the Niche.</span>
+        </h1>
+        
+        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-medium">
+          The ultimate platform for freelance skill arbitrage. We scan millions of data points to hand you high-demand, low-supply skill combinations on a silver platter.
         </p>
-        <div className="flex justify-center gap-3 pt-2">
+        
+        <div className="flex flex-col sm:flex-row justify-center gap-5 pt-8 w-full sm:w-auto">
           {isAuthenticated ? (
-            <Link to="/dashboard"><Button className="bg-[#0F172A] hover:bg-[#0F172A]/90 h-9 px-5">View Opportunities <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+            <Link to="/dashboard" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full h-14 px-8 text-base font-bold bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-1 transition-all rounded-full">
+                Enter The Radar <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
           ) : (
             <>
-              <Link to="/login"><Button className="bg-[#0F172A] hover:bg-[#0F172A]/90 h-9 px-5">Get Started <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
-              <Link to="/dashboard"><Button variant="outline" className="h-9 px-5">Browse Public Data</Button></Link>
+              <Link to="/login" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full h-14 px-8 text-base font-bold bg-foreground text-background hover:bg-foreground/90 shadow-xl hover:-translate-y-1 transition-all rounded-full">
+                  Start Scouting <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+              <Link to="/dashboard" className="w-full sm:w-auto">
+                <Button size="lg" variant="outline" className="w-full h-14 px-8 text-base font-bold border-border/50 bg-background/50 backdrop-blur hover:bg-muted rounded-full">
+                  Explore Live Data
+                </Button>
+              </Link>
             </>
           )}
         </div>
       </section>
 
-      <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <FeatureCard icon={<Target className="h-5 w-5 text-[#059669]" />} title="Arbitrage Engine" description="Find skill combinations with the highest demand-to-supply ratio. Data-driven recommendations, not guesswork." />
-        <FeatureCard icon={<BarChart3 className="h-5 w-5 text-[#059669]" />} title="Live Market Data" description="Real-time scraping from Upwork, Fiverr, LinkedIn, and Indeed. Fresh data updated every 4-8 hours." />
-        <FeatureCard icon={<Zap className="h-5 w-5 text-[#059669]" />} title="Portfolio Generator" description="Get specific, buildable portfolio projects tailored to each arbitrage niche. Includes tech stack and acceptance criteria." />
-        <FeatureCard icon={<Mail className="h-5 w-5 text-[#059669]" />} title="Outreach System" description="Pre-written cold email and LinkedIn templates with A/B variants. Track open rates and responses." />
-        <FeatureCard icon={<Kanban className="h-5 w-5 text-[#059669]" />} title="Execution Kanban" description="Task board with pre-populated Day 1-30 plans. Drag, drop, and track your progress to first income." />
-        <FeatureCard icon={<DollarSign className="h-5 w-5 text-[#059669]" />} title="Income Tracker" description="Log actual earnings and compare against projections. Monthly reports show what's heating up." />
+      {/* Features Grid */}
+      <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-12">
+        <FeatureCard icon={<Target />} title="Algorithmic Arbitrage" description="Math replaces guesswork. We calculate demand-to-supply ratios across global platforms to expose lucrative gaps." />
+        <FeatureCard icon={<Globe />} title="Omni-Platform Sync" description="Ingesting live telemetry from Upwork, Fiverr, LinkedIn, and Indeed to give you the ultimate market macro-view." />
+        <FeatureCard icon={<Zap />} title="Targeted Portfolios" description="Generate pinpoint portfolio projects mathematically designed to trigger buyer intent in your specific arbitrage niche." />
+        <FeatureCard icon={<Mail />} title="Conversion Engine" description="Weaponize your outreach with proven, A/B tested copy templates optimized for maximum response rates." />
+        <FeatureCard icon={<Kanban />} title="Tactical Execution" description="Turn data into dollars with our proprietary 30-day execution board. Lock in your trajectory to the first client." />
+        <FeatureCard icon={<DollarSign />} title="Revenue Telemetry" description="Track your inbound cash flow and map it against our market projections to validate your arbitrage strategy." />
       </section>
 
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#0F172A]">Top Arbitrage Opportunities</h2>
-          <Link to="/dashboard" className="text-xs text-[#059669] hover:underline flex items-center gap-1">View All <ArrowRight className="h-3 w-3" /></Link>
+      {/* Live Opportunities */}
+      <section className="space-y-8 relative">
+        <div className="absolute inset-0 bg-primary/5 blur-[120px] rounded-full -z-10" />
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">Top Opportunities</h2>
+            <p className="text-muted-foreground text-lg mt-2">Live skill combinations yielding the highest ROI right now.</p>
+          </div>
+          <Link to="/dashboard">
+            <Button variant="outline" className="border-border/50 hover:bg-muted rounded-full px-6 h-10">
+              View Global Radar <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
         </div>
+        
         {isLoading ? (
-          <div className="grid md:grid-cols-2 gap-4">
-            {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-40" />)}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[220px] rounded-2xl bg-muted/40" />)}
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {opportunities?.slice(0, 4).map((item) => (
-              <Card key={item.id} className="border border-[#1A1A1A]/10 bg-white hover:border-[#059669]/30 transition-all">
-                <CardContent className="p-4 space-y-3">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <Badge className="bg-[#059669] text-white text-[10px]">{item.arbitrageScore.toFixed(1)}</Badge>
-                      <h3 className="text-sm font-semibold text-[#0F172A] mt-1.5">{item.combinationName}</h3>
+              <Card key={item.id} className="group relative overflow-hidden rounded-2xl border-border/40 bg-background/40 backdrop-blur-xl hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
+                <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                  <Radar className="h-20 w-20 text-primary" />
+                </div>
+                <CardHeader className="p-6 pb-2">
+                  <div className="flex justify-between items-start mb-4">
+                    <Badge variant="secondary" className="font-bold text-xs bg-primary/10 text-primary border-none px-3 py-1">
+                      {item.arbitrageScore.toFixed(1)} SCORE
+                    </Badge>
+                    <TrendingUp className="h-5 w-5 text-accent" />
+                  </div>
+                  <CardTitle className="text-lg leading-tight text-foreground">{item.combinationName}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-6 pt-2 space-y-5">
+                  <div className="grid grid-cols-2 gap-y-3 text-sm">
+                    <div className="flex flex-col">
+                      <span className="text-xs text-muted-foreground mb-1">Avg Rate</span>
+                      <strong className="text-foreground text-base">${item.avgHourlyRateUsd ?? 0}/hr</strong>
                     </div>
-                    <TrendingUp className="h-4 w-4 text-[#059669]" />
+                    <div className="flex flex-col">
+                      <span className="text-xs text-muted-foreground mb-1">Market Demand</span>
+                      <strong className="text-foreground text-base">{item.jobCount30d} jobs</strong>
+                    </div>
                   </div>
-                  <div className="flex gap-4 text-xs text-[#1A1A1A]/60">
-                    <span>${item.avgHourlyRateUsd ?? 0}/hr</span>
-                    <span>{item.jobCount30d} jobs/mo</span>
-                    <span>{item.freelancerCount30d} competitors</span>
-                  </div>
-                  <Link to={`/opportunity/${item.id}`}><Button variant="ghost" size="sm" className="w-full h-7 text-xs text-[#059669] hover:bg-[#059669]/5">View Details <ArrowRight className="ml-1 h-3 w-3" /></Button></Link>
+                  <Link to={`/opportunity/${item.id}`} className="block">
+                    <Button variant="ghost" className="w-full h-11 bg-primary/5 hover:bg-primary/10 text-primary transition-colors rounded-xl font-semibold">
+                      Analyze Target <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
             ))}
@@ -78,33 +122,18 @@ export default function Home() {
         )}
       </section>
 
-      <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-[#0F172A] text-center">How It Works</h2>
-        <div className="grid sm:grid-cols-4 gap-4">
-          {[
-            { step: "1", label: "Set Your Skills", desc: "Tell us what you know and your experience level" },
-            { step: "2", label: "Discover Arbitrage", desc: "We find high-demand, low-supply niches for you" },
-            { step: "3", label: "Build Portfolio", desc: "Follow our project specs to create proof of work" },
-            { step: "4", label: "Land Clients", desc: "Use our outreach templates and track earnings" },
-          ].map((s) => (
-            <div key={s.step} className="text-center space-y-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0F172A] text-white text-xs font-bold mx-auto">{s.step}</div>
-              <p className="text-sm font-medium text-[#0F172A]">{s.label}</p>
-              <p className="text-[11px] text-[#1A1A1A]/50 leading-relaxed">{s.desc}</p>
+      {/* Footer */}
+      <footer className="border-t border-border/30 pt-10 mt-12 pb-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-primary/10">
+              <Radar className="h-6 w-6 text-primary" />
             </div>
-          ))}
-        </div>
-      </section>
-
-      <footer className="border-t border-[#1A1A1A]/10 pt-6 pb-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Radar className="h-4 w-4 text-[#059669]" />
-            <span className="text-xs text-[#1A1A1A]/60">Skill Arbitrage Radar</span>
+            <span className="text-sm font-bold tracking-widest text-foreground uppercase">SkillEdge</span>
           </div>
-          <div className="flex items-center gap-4 text-[10px] text-[#1A1A1A]/40">
-            <span className="flex items-center gap-1"><Shield className="h-3 w-3" />Data from 5 sources</span>
-            <span>&copy; 2026</span>
+          <div className="flex items-center gap-8 text-sm font-medium text-muted-foreground">
+            <span className="flex items-center gap-2"><Shield className="h-4 w-4 text-accent" /> Secure Telemetry</span>
+            <span>&copy; {new Date().getFullYear()}</span>
           </div>
         </div>
       </footer>
@@ -114,11 +143,13 @@ export default function Home() {
 
 function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
   return (
-    <Card className="border border-[#1A1A1A]/10 bg-white">
-      <CardContent className="p-4 space-y-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#059669]/10">{icon}</div>
-        <h3 className="text-sm font-semibold text-[#0F172A]">{title}</h3>
-        <p className="text-xs text-[#1A1A1A]/60 leading-relaxed">{description}</p>
+    <Card className="rounded-2xl border-border/40 bg-background/40 backdrop-blur-sm transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 hover:border-primary/30">
+      <CardContent className="p-8 space-y-4">
+        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 text-primary border border-primary/20">
+          {icon}
+        </div>
+        <h3 className="text-xl font-bold text-foreground">{title}</h3>
+        <p className="text-sm text-muted-foreground leading-relaxed font-medium">{description}</p>
       </CardContent>
     </Card>
   );

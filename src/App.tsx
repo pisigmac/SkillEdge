@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router";
+import { Routes, Route } from "react-router-dom";
 import { Layout } from "./components/layout";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";

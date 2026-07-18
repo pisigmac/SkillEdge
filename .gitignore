@@ -1,0 +1,41 @@
+# Common Dependencies & OS
+node_modules/
+venv/
+.venv/
+.run/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Databases & Backups
+data/*.db
+data/*.db-wal
+data/*.db-shm
+backups/
+
+# AgentDrive
+.vault/
+.session
+
+# Security & Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.p12
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*secret*.json
+*token*.json
+credentials.json
+
+# Build Outputs
+dist/
+dist-ssr/
+build/
+.tscache/

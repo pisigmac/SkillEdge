@@ -12,17 +12,17 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Plus, Circle, Clock, CheckCircle2, AlertTriangle, Trash2 } from "lucide-react";
 
 const STATUS_CONFIG = {
-  backlog: { label: "Backlog", icon: Circle, color: "text-[#1A1A1A]/40" },
+  backlog: { label: "Backlog", icon: Circle, color: "text-muted-foreground" },
   in_progress: { label: "In Progress", icon: Clock, color: "text-amber-500" },
-  done: { label: "Done", icon: CheckCircle2, color: "text-[#059669]" },
-  blocked: { label: "Blocked", icon: AlertTriangle, color: "text-red-500" },
+  done: { label: "Done", icon: CheckCircle2, color: "text-accent" },
+  blocked: { label: "Blocked", icon: AlertTriangle, color: "text-destructive" },
 };
 
 const PRIORITY_COLORS = {
-  low: "bg-[#1A1A1A]/5 text-[#1A1A1A]/50",
-  medium: "bg-amber-50 text-amber-700",
-  high: "bg-orange-50 text-orange-700",
-  critical: "bg-red-50 text-red-700",
+  low: "bg-muted/50 text-muted-foreground",
+  medium: "bg-amber-500/20 text-amber-400",
+  high: "bg-orange-500/20 text-orange-400",
+  critical: "bg-destructive/20 text-destructive-foreground",
 };
 
 export default function ExecutionBoard() {
@@ -50,23 +50,23 @@ export default function ExecutionBoard() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#0F172A]">Execution Board</h1>
-          <p className="text-xs text-[#1A1A1A]/50 mt-0.5">{tasks?.length ?? 0} tasks · {tasks?.filter((t) => t.status === "done").length ?? 0} completed</p>
+          <h1 className="text-xl font-bold text-foreground">Execution Board</h1>
+          <p className="text-xs text-muted-foreground mt-0.5">{tasks?.length ?? 0} tasks · {tasks?.filter((t) => t.status === "done").length ?? 0} completed</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger asChild><Button size="sm" className="h-7 text-xs bg-[#0F172A]"><Plus className="h-3 w-3 mr-1" />Add Task</Button></DialogTrigger>
-          <DialogContent>
+          <DialogTrigger asChild><Button size="sm" className="h-7 text-xs bg-primary hover:bg-primary/80"><Plus className="h-3 w-3 mr-1" />Add Task</Button></DialogTrigger>
+          <DialogContent className="bg-card border-border/50">
             <DialogHeader><DialogTitle className="text-sm">New Task</DialogTitle></DialogHeader>
             <div className="space-y-3 pt-2">
               <Input placeholder="Task title" value={newTask.title} onChange={(e) => setNewTask({ ...newTask, title: e.target.value })} className="text-sm" />
               <Textarea placeholder="Description (optional)" value={newTask.description} onChange={(e) => setNewTask({ ...newTask, description: e.target.value })} className="text-sm" />
               <Select value={newTask.priority} onValueChange={(v) => setNewTask({ ...newTask, priority: v })}>
                 <SelectTrigger className="text-sm"><SelectValue /></SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-card border-border/50">
                   <SelectItem value="low">Low</SelectItem><SelectItem value="medium">Medium</SelectItem><SelectItem value="high">High</SelectItem><SelectItem value="critical">Critical</SelectItem>
                 </SelectContent>
               </Select>
-              <Button size="sm" className="w-full bg-[#0F172A]" onClick={() => createTask.mutate({ title: newTask.title, description: newTask.description || undefined, priority: newTask.priority as "low" | "medium" | "high" | "critical" })} disabled={!newTask.title || createTask.isPending}>Create Task</Button>
+              <Button size="sm" className="w-full bg-primary hover:bg-primary/80" onClick={() => createTask.mutate({ title: newTask.title, description: newTask.description || undefined, priority: newTask.priority as "low" | "medium" | "high" | "critical" })} disabled={!newTask.title || createTask.isPending}>Create Task</Button>
             </div>
           </DialogContent>
         </Dialog>
@@ -77,18 +77,18 @@ export default function ExecutionBoard() {
           <div key={status} className="space-y-2">
             <div className="flex items-center gap-2 px-1">
               <config.icon className={`h-3.5 w-3.5 ${config.color}`} />
-              <span className="text-xs font-medium text-[#1A1A1A]/70">{config.label}</span>
-              <span className="text-[10px] text-[#1A1A1A]/40 ml-auto">{tasksByStatus[status].length}</span>
+              <span className="text-xs font-medium text-foreground">{config.label}</span>
+              <span className="text-[10px] text-muted-foreground ml-auto">{tasksByStatus[status].length}</span>
             </div>
             <div className="space-y-2 min-h-[200px]">
               {tasksByStatus[status].map((task) => (
-                <Card key={task.id} className="border border-[#1A1A1A]/10 bg-white hover:border-[#1A1A1A]/20 transition-colors">
+                <Card key={task.id} className="border border-border/50 bg-background/40 backdrop-blur-xl hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all">
                   <CardContent className="p-3 space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs font-medium text-[#0F172A] leading-tight">{task.title}</p>
-                      <Button variant="ghost" size="sm" className="h-5 w-5 p-0 shrink-0 text-[#1A1A1A]/30 hover:text-red-500" onClick={() => deleteTask.mutate({ id: task.id })}><Trash2 className="h-3 w-3" /></Button>
+                      <p className="text-xs font-medium text-foreground leading-tight">{task.title}</p>
+                      <Button variant="ghost" size="sm" className="h-5 w-5 p-0 shrink-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10" onClick={() => deleteTask.mutate({ id: task.id })}><Trash2 className="h-3 w-3" /></Button>
                     </div>
-                    {task.description && <p className="text-[10px] text-[#1A1A1A]/50 line-clamp-2">{task.description}</p>}
+                    {task.description && <p className="text-[10px] text-muted-foreground/80 line-clamp-2">{task.description}</p>}
                     <div className="flex items-center justify-between">
                       <Badge className={`text-[9px] ${PRIORITY_COLORS[task.priority as keyof typeof PRIORITY_COLORS]}`}>{task.priority}</Badge>
                     </div>

@@ -147,3 +147,15 @@ export function createOAuthCallbackHandler() {
     }
   };
 }
+
+// ── Hono handler for Logout ──
+export function createLogoutHandler() {
+  return async (c: Context) => {
+    const cookieOpts = getSessionCookieOptions(c.req.raw.headers);
+    setCookie(c, Session.cookieName, "", {
+      ...cookieOpts,
+      maxAge: 0,
+    });
+    return c.json({ success: true });
+  };
+}
